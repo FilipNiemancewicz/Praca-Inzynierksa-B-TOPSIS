@@ -107,7 +107,7 @@ if uploaded_file is not None:
         cols = list(df.columns)
 
         with col1:
-            st.markdown("### Mapowanie kolumn strukturalnych")
+            st.markdown("Przyporządkowanie kolumn: obiekty i kryteria")
             obj_col = st.selectbox("Kolumna obiektów (np. Kraj, Miasto):", cols, index=0)
             crit_col = st.selectbox(
                 "Kolumna kryteriów (np. Pytanie):",
@@ -116,16 +116,16 @@ if uploaded_file is not None:
             )
 
         with col2:
-            st.markdown("### Mapowanie ocen ankietowych")
+            st.markdown("Przyporządkowanie kolumn: odpowiedzi i niewiedza")
             remaining_cols = [c for c in cols if c not in [obj_col, crit_col]]
             dont_know_col = st.selectbox(
-                "Kolumna niepewności (np. 'Nie wiem'):",
+                "Kolumna niewiedzy (np. 'Nie wiem')",
                 remaining_cols,
                 index=len(remaining_cols) - 1 if remaining_cols else 0,
             )
             state_cols_candidates = [c for c in remaining_cols if c != dont_know_col]
             state_cols = st.multiselect(
-                "Kolumny ocen od NAJLEPSZEJ do NAJGORSZEJ (uporządkowane):",
+                "Kolumny kategorii odpowiedzi (od najlepszej do najgorszej)",
                 state_cols_candidates,
                 default=state_cols_candidates,
             )
@@ -137,7 +137,7 @@ if uploaded_file is not None:
 
             with st.sidebar:
                 st.markdown("---")
-                st.header("2. Parametry metody")
+                st.header("2. Funkcja użyteczności ocen")
                 defaults = default_utilities(n_states)
                 utilities = []
                 for idx, state in enumerate(state_cols):
@@ -165,7 +165,7 @@ if uploaded_file is not None:
                     st.warning("Użyteczności powinny maleć od najlepszej do najgorszej oceny.")
 
             st.markdown("---")
-            st.subheader("Konfiguracja wag kryteriów (pytań)")
+            st.subheader("Wagi kryteriów")
             criteria_list = df[crit_col].unique()
 
             crit_cols_ui = st.columns(min(len(criteria_list), 4))
