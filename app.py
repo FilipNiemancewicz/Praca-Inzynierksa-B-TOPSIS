@@ -11,7 +11,7 @@ import streamlit as st
 
 from btopsis import default_utilities, evaluate
 
-st.set_page_config(page_title="B-TOPSIS Analyzer", page_icon="📊", layout="wide")
+st.set_page_config(page_title="B-TOPSIS Analyzer", page_icon="", layout="wide")
 
 st.title("Wielokryterialna Analiza Decyzyjna B-TOPSIS")
 
@@ -24,7 +24,7 @@ def show_run(run):
     res_col, chart_col = st.columns([1, 1.2])
 
     with res_col:
-        st.subheader("🏆 Ranking końcowy")
+        st.subheader("Ranking końcowy")
         st.dataframe(results, use_container_width=True, height=500)
         st.download_button(
             label="Pobierz wyniki jako CSV",
