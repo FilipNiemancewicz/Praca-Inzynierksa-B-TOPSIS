@@ -21,7 +21,6 @@ from btopsis import (
 STATES = ["Bardzo_dobra", "Raczej_dobra", "Raczej_zla", "Bardzo_zla"]
 DK = "Nie_wiem"
 
-# Zürich, kryteria C1-C5 (Table 3; dla C5 skala już odwrócona), wartości w procentach
 ZURICH = [
     [27.74, 42.79, 11.75, 2.83, 14.89],
     [26.77, 43.81, 19.71, 3.65, 6.06],
@@ -125,7 +124,7 @@ def test_weights_change_result():
     r_eq = evaluate(df, "Obiekt", "Kryterium", STATES, DK)[0].set_index("Obiekt")
     r_w = evaluate(df, "Obiekt", "Kryterium", STATES, DK,
                    weights={"C1": 5.0, "C2": 1.0})[0].set_index("Obiekt")
-    assert abs(r_eq.loc["A", "R_i"] - r_eq.loc["B", "R_i"]) < 1e-9  # symetria
+    assert abs(r_eq.loc["A", "R_i"] - r_eq.loc["B", "R_i"]) < 1e-9  
     assert r_w.loc["A", "R_i"] > r_w.loc["B", "R_i"]
 
 
@@ -137,7 +136,6 @@ def test_missing_criterion_renormalizes_weights():
     df_miss = df_full[~((df_full["Obiekt"] == "A") & (df_full["Kryterium"] == "C3"))]
     r_full = evaluate(df_full, "Obiekt", "Kryterium", STATES, DK)[0].set_index("Obiekt")
     r_miss = evaluate(df_miss, "Obiekt", "Kryterium", STATES, DK)[0].set_index("Obiekt")
-    # identyczne wiersze dla każdego kryterium -> wynik A nie może się zmienić
     assert abs(r_full.loc["A", "R_i"] - r_miss.loc["A", "R_i"]) < 1e-9
 
 
